@@ -18,6 +18,10 @@ try {
     & (Join-Path $RepoRoot 'download-dependencies.bat') /s
     if ($LASTEXITCODE -ne 0) { throw "download-dependencies.bat exited $LASTEXITCODE." }
   }
+  Invoke-Phase 'Vocabulary lock' {
+    & node.exe scripts/check-vocabulary.mjs
+    if ($LASTEXITCODE -ne 0) { throw "Vocabulary lock verification exited $LASTEXITCODE." }
+  }
   Invoke-Phase 'Schema' {
     & npm.cmd run schema:check | Out-Host
     if ($LASTEXITCODE -ne 0) { throw "Schema verification exited $LASTEXITCODE." }

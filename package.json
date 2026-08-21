@@ -28,7 +28,8 @@
     "desktop:dev": "npm run dev --workspace @codex-config-studio/desktop",
     "desktop:package": "npm run package --workspace @codex-config-studio/desktop",
     "dist:squirrel": "npm run dist:squirrel --workspace @codex-config-studio/desktop",
-    "count:lines": "node scripts/count-lines.mjs"
+    "count:lines": "node scripts/count-lines.mjs",
+    "check:vocabulary": "node scripts/check-vocabulary.mjs"
   },
   "dependencies": {
     "ajv": "8.20.0",
