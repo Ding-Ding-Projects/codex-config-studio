@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+.vinext/
+.wrangler/
+coverage/
+artifacts/
+release/
+*.log
+.env
+.env.*
+!.env.example
+desktop/dist/
+desktop/out/
+packages/config-engine/pkg/
+target/
