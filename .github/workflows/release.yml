@@ -63,9 +63,9 @@ jobs:
           $tag = "v$($package.version)-build.$env:GITHUB_RUN_NUMBER.$env:GITHUB_RUN_ATTEMPT"
           $existing = gh release view $tag --repo $env:RELEASE_REPOSITORY 2>$null
           if ($LASTEXITCODE -eq 0 -and $existing) { throw "Release tag already exists: $tag" }
-          $completed = (Get-Date).ToUniversalTime()
+          $completed = [DateTimeOffset]::UtcNow
           $started = [DateTimeOffset]$env:WORKFLOW_STARTED
-          $duration = $completed - $started
+          $duration = $completed.Subtract($started)
           $durationText = "{0:00}:{1:00}:{2:00}" -f [math]::Floor($duration.TotalHours), $duration.Minutes, $duration.Seconds
           @"
           # Codex Config Studio $($package.version)
