@@ -205,16 +205,21 @@ async function checkLocal() {
   const schema = JSON.parse(schemaBytes.toString('utf8'));
   const meta = JSON.parse(metaBytes);
   const { keys, definitions, fields } = inspectSchema(schema);
-  const digest = sha256(schemaBytes);
+  const canonicalSchemaText = `${JSON.stringify(schema, null, 2)}\n`;
+  const digest = sha256(Buffer.from(canonicalSchemaText, 'utf8'));
   const expectedSource = generatedKeysSource(keys, definitions, digest);
   const expectedFieldsSource = generatedFieldsSource(fields, digest);
+  const normalizeLineEndings = (value) => value.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
+  if (normalizeLineEndings(schemaBytes.toString('utf8')) !== canonicalSchemaText) {
+    throw new Error('The bundled schema is not in canonical pretty-printed JSON form.');
+  }
   if (meta.sha256 !== digest) throw new Error('The bundled schema digest does not match its metadata.');
   if (meta.topLevelPropertyCount !== keys.length || meta.definitionCount !== definitions.length) {
     throw new Error('The bundled schema counts do not match its metadata.');
   }
   if (meta.fieldCount !== fields.length) throw new Error('The bundled schema field count is stale.');
-  if (keysSource !== expectedSource) throw new Error('The generated configuration key inventory is stale.');
-  if (fieldsSource !== expectedFieldsSource) throw new Error('The generated configuration field registry is stale.');
+  if (normalizeLineEndings(keysSource) !== expectedSource) throw new Error('The generated configuration key inventory is stale.');
+  if (normalizeLineEndings(fieldsSource) !== expectedFieldsSource) throw new Error('The generated configuration field registry is stale.');
   process.stdout.write(`Schema verified: ${keys.length} top-level keys, ${definitions.length} definitions, ${fields.length} fields, SHA-256 ${digest}.\n`);
 }
 
