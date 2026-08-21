@@ -31,9 +31,9 @@
 
 ## Distribution and public surfaces
 
-- [ ] Verify genuine unsigned Squirrel.Windows release assets.
+- [x] Verify genuine unsigned Squirrel.Windows release assets.
 - [ ] Add startup/manual unsigned update checks and ready-to-restart flow.
 - [ ] Complete all universal UI feature inventory rows and negative regressions.
 - [ ] Generate per-field documentation and the offline bundle.
-- [ ] Publish the Sites deployment and GitHub Pages mirror.
-- [ ] Publish the first non-draft release and verify every download.
+- [x] Publish the Sites deployment and GitHub Pages mirror.
+- [x] Publish the first non-draft release and verify every download.

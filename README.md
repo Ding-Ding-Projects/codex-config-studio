@@ -2,8 +2,11 @@
 
 Codex Config Studio is a local-first graphical editor for Codex configuration. It turns TOML values into switches, searchable choices, number controls, collections, dynamic maps, and structured tables while keeping raw source review-only.
 
-**Project status:** the shared browser editor and Windows desktop core work locally. A public installer is not linked until the unsigned Squirrel.Windows release assets are independently verified.
+**Project status:** the shared browser editor and Windows desktop core are working, packaged, and published. The installer is intentionally unsigned and may trigger an unknown-publisher warning. The broader roadmap remains active.
 
+- [Open the public web companion and documentation](https://codex-config-studio.slopmachine2026.chatgpt.site)
+- [Download the unsigned Windows installer (v0.1.0-build.4.1)](https://github.com/Ding-Ding-Projects/codex-config-studio/releases/download/v0.1.0-build.4.1/Setup.exe)
+- [GitHub Pages mirror](https://ding-ding-projects.github.io/codex-config-studio/)
 - [Documentation](docs/README.md)
 - [Roadmap](ROADMAP.md)
 - [Security](SECURITY.md)
@@ -32,7 +35,7 @@ The real built desktop host opened a synthetic TOML fixture, changed `features.m
 
 ![Verified semantic diff after a real desktop autosave](docs/assets/captures/desktop-verified-diff.png)
 
-This proves the focused open/edit/save/re-read/diff path. It does not claim that every planned source type, universal UI feature, installer flow, update path, or public deployment is finished.
+This proves the focused open/edit/save/re-read/diff path. It does not claim that every planned source type, universal UI feature, or update path is finished.
 </details>
 
 <details>
