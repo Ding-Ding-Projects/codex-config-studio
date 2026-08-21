@@ -34,13 +34,15 @@ for (const path of files) {
   rows.set(key, current);
   grandTotal += total;
   grandNonBlank += nonBlank;
-  try {
-    const blame = execFileSync('git', ['blame', '--line-porcelain', 'HEAD', '--', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const authors = blame.split('\n').filter((line) => line.startsWith('author ')).map((line) => line.slice(7));
-    agentLines += authors.filter((name) => name === 'Claude Fable 5').length;
-    humanLines += authors.filter((name) => name !== 'Claude Fable 5').length;
-  } catch {
-    // New files are counted after their first commit; release runs always use a committed tree.
+  if (key !== 'Generated') {
+    try {
+      const blame = execFileSync('git', ['blame', '--line-porcelain', 'HEAD', '--', path], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 128 * 1024 * 1024 });
+      const authors = blame.split('\n').filter((line) => line.startsWith('author ')).map((line) => line.slice(7));
+      agentLines += authors.filter((name) => name === 'Claude Fable 5').length;
+      humanLines += authors.filter((name) => name !== 'Claude Fable 5').length;
+    } catch {
+      // New files are counted after their first commit; release runs always use a committed tree.
+    }
   }
 }
 
@@ -48,6 +50,7 @@ const projectRows = [...rows.entries()].filter(([name]) => name !== 'Generated')
 const projectTotal = projectRows.reduce((sum, [, row]) => sum + row.total, 0);
 const projectNonBlank = projectRows.reduce((sum, [, row]) => sum + row.nonBlank, 0);
 const handWritten = projectRows.filter(([name]) => name !== 'Documentation').reduce((sum, [, row]) => sum + row.nonBlank, 0);
+if (agentLines + humanLines !== projectTotal) throw new Error(`Surviving-line attribution (${agentLines + humanLines}) does not match the project total (${projectTotal}).`);
 const lowDays = Math.ceil((handWritten / 40) * 1.5);
 const highDays = Math.ceil((handWritten / 20) * 1.5);
 const report = { rows: Object.fromEntries(rows), projectTotal, projectNonBlank, grandTotal, grandNonBlank, agentLines, humanLines, estimate: { handWrittenNonBlankLines: handWritten, assumedLinesPerDay: '20-40', complexityMultiplier: 1.5, personDays: [lowDays, highDays] } };
