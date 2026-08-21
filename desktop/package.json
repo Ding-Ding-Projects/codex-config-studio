@@ -1,0 +1,31 @@
+{
+  "name": "@codex-config-studio/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/main/index.js",
+  "author": "Claude Fable 5 <noreply@anthropic.com>",
+  "description": "Secure Windows desktop host for Codex Config Studio.",
+  "scripts": {
+    "build:processes": "node scripts/build-processes.mjs",
+    "build:renderer": "vite build --config vite.config.ts",
+    "build": "npm run build:processes && npm run build:renderer",
+    "dev": "npm run build && electron .",
+    "package": "npm run build && electron-builder --dir --config electron-builder.config.cjs",
+    "dist:squirrel": "npm run build && electron-builder --win squirrel --x64 --publish never --config electron-builder.config.cjs"
+  },
+  "dependencies": {
+    "@codex-config-studio/contracts": "0.1.0",
+    "electron-squirrel-startup": "1.0.1",
+    "smol-toml": "1.8.0"
+  },
+  "devDependencies": {
+    "@types/electron-squirrel-startup": "1.0.2",
+    "@vitejs/plugin-react": "6.0.2",
+    "electron": "43.4.1",
+    "electron-builder": "26.15.3",
+    "electron-builder-squirrel-windows": "26.15.3",
+    "esbuild": "0.28.1",
+    "vite": "8.2.2"
+  }
+}

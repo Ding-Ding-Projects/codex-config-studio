@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "sourceUrl": "https://developers.openai.com/codex/config-schema.json",
+  "retrievedAt": "2026-08-21T20:53:22.504Z",
+  "sha256": "23aa30cbba01694588f0a47c2a97911b8bbe7676e1e29ac2c3db687370e0167c",
+  "jsonSchemaDraft": "draft-07",
+  "topLevelPropertyCount": 93,
+  "definitionCount": 155,
+  "fieldCount": 1301
+}

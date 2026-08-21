@@ -1,0 +1,17 @@
+{
+  "name": "@codex-config-studio/config-engine-wasm",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "files": ["dist"],
+  "exports": {
+    ".": {
+      "types": "./dist/codex_config_studio_engine.d.ts",
+      "import": "./dist/codex_config_studio_engine.js"
+    },
+    "./wasm": "./dist/codex_config_studio_engine_bg.wasm"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build-wasm.mjs"
+  }
+}

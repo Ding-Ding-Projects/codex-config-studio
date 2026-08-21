@@ -1,0 +1,141 @@
+name: Build and publish unsigned Windows release
+
+on:
+  push:
+    branches:
+      - "**"
+    tags-ignore:
+      - "v*-build.*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+  pages: write
+  id-token: write
+
+env:
+  GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.ORG_TOKEN || secrets.GITHUB_TOKEN }}
+  RELEASE_REPOSITORY: Ding-Ding-Projects/codex-config-studio
+
+jobs:
+  build-release:
+    name: Build, package, and publish
+    runs-on: windows-2022
+    steps:
+      - name: Record workflow start
+        shell: pwsh
+        run: |
+          "WORKFLOW_STARTED=$((Get-Date).ToUniversalTime().ToString('o'))" >> $env:GITHUB_ENV
+
+      - name: Check out complete history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24.19.0
+          cache: npm
+
+      - name: Build genuine unsigned Squirrel.Windows assets
+        shell: pwsh
+        run: |
+          & cmd.exe /d /c "`"$env:GITHUB_WORKSPACE\build-installer.bat`" /s"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Produce release line-count evidence
+        shell: pwsh
+        run: |
+          npm run count:lines | Set-Content -Encoding utf8 artifacts\line-count.md
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload GitHub Pages source
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+        with:
+          path: desktop/dist/renderer
+
+      - name: Publish one unique non-draft release
+        shell: pwsh
+        run: |
+          $package = Get-Content package.json | ConvertFrom-Json
+          $tag = "v$($package.version)-build.$env:GITHUB_RUN_NUMBER.$env:GITHUB_RUN_ATTEMPT"
+          $existing = gh release view $tag --repo $env:RELEASE_REPOSITORY 2>$null
+          if ($LASTEXITCODE -eq 0 -and $existing) { throw "Release tag already exists: $tag" }
+          $completed = (Get-Date).ToUniversalTime()
+          $started = [DateTimeOffset]$env:WORKFLOW_STARTED
+          $duration = $completed - $started
+          $durationText = "{0:00}:{1:00}:{2:00}" -f [math]::Floor($duration.TotalHours), $duration.Minutes, $duration.Seconds
+          @"
+          # Codex Config Studio $($package.version)
+
+          **Source commit:** ``$env:GITHUB_SHA``
+          **Code name:** Classic Har Gow · 蝦餃
+          **Public photo:** https://github.com/Ding-Ding-Projects/dim-sum-photos/releases/download/catalog-v1/hk-dish-0001-classic-har-gow.png
+
+          > [!WARNING]
+          > These Squirrel.Windows artifacts are intentionally unsigned and may trigger an unknown-publisher warning.
+
+          ## Workflow scope
+
+          The automated release workflow intentionally ran no tests or lint. Local verification is documented separately; this workflow built, packaged, verified, and published artifacts.
+
+          ## Workflow timing
+
+          - Workflow started: $env:WORKFLOW_STARTED
+          - Workflow completed: $($completed.ToString('o'))
+          - Workflow duration: $durationText
+
+          ## Line count
+
+          $(Get-Content -Raw artifacts\line-count.md)
+          "@ | Set-Content -Encoding utf8 artifacts\release-notes.md
+          $assets = @(
+            'artifacts/squirrel-windows-build4/squirrel-windows/Setup.exe',
+            'artifacts/squirrel-windows-build4/squirrel-windows/RELEASES'
+          ) + @(Get-ChildItem artifacts/squirrel-windows-build4/squirrel-windows/*-full.nupkg | ForEach-Object FullName) + @(
+            'artifacts/installer-manifest.json',
+            'artifacts/line-count.md'
+          )
+          foreach ($asset in $assets) { if (-not (Test-Path -LiteralPath $asset -PathType Leaf)) { throw "Missing release asset: $asset" } }
+          gh release create $tag --repo $env:RELEASE_REPOSITORY --target $env:GITHUB_SHA --title "Codex Config Studio $($package.version) — Classic Har Gow · 蝦餃" --notes-file artifacts\release-notes.md @assets
+
+      - name: Collect safe build evidence
+        if: always()
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path artifacts\safe-evidence | Out-Null
+          [ordered]@{
+            runId = $env:GITHUB_RUN_ID
+            runAttempt = $env:GITHUB_RUN_ATTEMPT
+            sourceCommit = $env:GITHUB_SHA
+            ref = $env:GITHUB_REF
+            collectedAt = (Get-Date).ToUniversalTime().ToString('o')
+          } | ConvertTo-Json | Set-Content -Encoding utf8 artifacts\safe-evidence\run-context.json
+          Copy-Item artifacts\installer-manifest.json artifacts\safe-evidence -ErrorAction SilentlyContinue
+          Copy-Item artifacts\line-count.md artifacts\safe-evidence -ErrorAction SilentlyContinue
+
+      - name: Upload safe evidence even after a packaging failure
+        if: always()
+        continue-on-error: true
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: release-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: artifacts/safe-evidence
+          if-no-files-found: warn
+          retention-days: 14
+
+  pages:
+    name: Deploy GitHub Pages mirror
+    needs: build-release
+    if: needs.build-release.result == 'success' && github.ref == 'refs/heads/main'
+    runs-on: windows-2022
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy Pages
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

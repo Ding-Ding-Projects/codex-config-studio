@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "source": "social-preview.png",
+  "socialCopiesByteIdentical": true,
+  "files": [
+    {
+      "path": "social-preview.png",
+      "bytes": 1263980,
+      "sha256": "26d178df8b6f7cebb61008e12220e2b5c2ed9a3655ebd789075e7a0b1b4e0583"
+    },
+    {
+      "path": "public/social-preview.png",
+      "bytes": 1263980,
+      "sha256": "26d178df8b6f7cebb61008e12220e2b5c2ed9a3655ebd789075e7a0b1b4e0583"
+    },
+    {
+      "path": "public/app-mark.png",
+      "bytes": 337891,
+      "sha256": "0914958b8a35ecd75483884df2582e1eaef27ba99b47ac75eb69d53af6e29a27"
+    },
+    {
+      "path": "packages/ui/src/app-mark.png",
+      "bytes": 337891,
+      "sha256": "0914958b8a35ecd75483884df2582e1eaef27ba99b47ac75eb69d53af6e29a27"
+    },
+    {
+      "path": "desktop/assets/app-mark.png",
+      "bytes": 337891,
+      "sha256": "0914958b8a35ecd75483884df2582e1eaef27ba99b47ac75eb69d53af6e29a27"
+    },
+    {
+      "path": "desktop/assets/codex-config-studio.ico",
+      "bytes": 141413,
+      "sha256": "b6b6b7028d8431b5953826ea32bb1c1b840467b967c882f4f384cebc599f8800"
+    }
+  ]
+}

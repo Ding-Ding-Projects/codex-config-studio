@@ -4,38 +4,64 @@
   "private": false,
   "description": "A complete, typed, local-first graphical editor for Codex configuration.",
   "license": "MIT",
+  "workspaces": [
+    "packages/*",
+    "desktop"
+  ],
   "engines": {
     "node": ">=22.13.0"
   },
   "scripts": {
     "dev": "vinext dev",
     "build": "vinext build",
+    "build:site": "vinext build",
+    "build:wasm": "npm run build --workspace @codex-config-studio/config-engine-wasm",
+    "build:desktop": "npm run build --workspace @codex-config-studio/desktop",
+    "build:all": "npm run schema:check && npm run build:wasm && npm run typecheck && npm run build:site && npm run build:desktop",
     "start": "vinext start",
-    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next"
+    "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspaces --if-present",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "schema:sync": "node scripts/sync-config-schema.mjs && node scripts/generate-schema-validator.mjs",
+    "schema:check": "node scripts/sync-config-schema.mjs --check && node scripts/generate-schema-validator.mjs --check",
+    "desktop:dev": "npm run dev --workspace @codex-config-studio/desktop",
+    "desktop:package": "npm run package --workspace @codex-config-studio/desktop",
+    "dist:squirrel": "npm run dist:squirrel --workspace @codex-config-studio/desktop",
+    "count:lines": "node scripts/count-lines.mjs"
   },
   "dependencies": {
-    "next": "16.2.6",
-    "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "ajv": "8.20.0",
+    "next": "16.3.2",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "smol-toml": "1.8.0",
+    "zod": "4.4.3"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.37.1",
-    "@cloudflare/workers-types": "4.20260515.1",
+    "@cloudflare/vite-plugin": "1.53.1",
+    "@cloudflare/workers-types": "5.20260821.1",
     "@openai/sites-vite-plugin": "^0.1.0 || ^0.2.0",
     "@tailwindcss/postcss": "4.2.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
-    "@vitejs/plugin-rsc": "0.5.26",
+    "@vitejs/plugin-rsc": "0.5.34",
     "eslint": "9.39.4",
     "eslint-config-next": "16.2.6",
-    "react-server-dom-webpack": "19.2.6",
+    "react-server-dom-webpack": "19.2.8",
     "tailwindcss": "4.2.1",
     "typescript": "5.9.3",
-    "vinext": "1.0.0-beta.3",
-    "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "vinext": "1.0.0-beta.8",
+    "vite": "8.2.2",
+    "vitest": "4.1.11",
+    "wrangler": "4.125.0"
   },
-  "type": "module"
+  "type": "module",
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.27.3": true,
+    "electron-winstaller@5.4.0": true
+  }
 }
