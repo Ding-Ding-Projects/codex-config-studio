@@ -12,6 +12,7 @@ Codex Config Studio has a working local browser editor and Windows desktop core.
 - Root and workspace TypeScript checks: passed before the final desktop build.
 - Desktop renderer build: passed with Vite 8.2.2.
 - Built desktop focused interaction: verified as documented in `docs/verification/core-runtime.md`.
+- Committed counter: 4,214 project lines, 38,330 grand counted lines, and internally consistent surviving-line attribution at `1b5e42b`.
 
 ## Incomplete work
 

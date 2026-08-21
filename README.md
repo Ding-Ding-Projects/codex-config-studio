@@ -63,7 +63,17 @@ See [Security](SECURITY.md) for the current guarantees and known incomplete hard
 
 ## Human-effort estimate
 
-The first release will publish the reproducible line-count table from `npm run count:lines`. The estimate will be calculated from hand-written, non-generated project lines at a stated 20–40 reviewed lines per person-day, with a separate multiplier for the lossless editor, desktop security boundary, accessibility, and packaging work. No unmeasured time figure is claimed before that committed counter runs against a release commit.
+The committed counter at `1b5e42b` reports:
+
+| Measure | Total | Non-blank |
+|---|---:|---:|
+| Project code and documentation, excluding generated output | 4,214 | 3,810 |
+| Generated schema and validator output | 34,116 | 34,116 |
+| Grand counted total | 38,330 | 37,926 |
+
+Surviving-line attribution is 4,214 agent-authored project lines and 0 other-authored project lines, using the Git author identity `Claude Fable 5` as the attribution rule. Generated files are excluded from attribution.
+
+Estimated human implementation effort is **135–270 person-days**. Method: 3,588 non-blank hand-written source, test, and style lines ÷ 40–20 reviewed lines per person-day × a 1.5 complexity multiplier for the lossless editor, desktop security boundary, accessibility, and packaging work. Dependencies, lockfiles, build output, generated files, and documentation are excluded. This is an estimate, not measured time.
 
 ## License
 
