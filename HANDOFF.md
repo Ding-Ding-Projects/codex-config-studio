@@ -13,8 +13,8 @@ Codex Config Studio has a working browser editor and Windows desktop core. The d
 - Desktop renderer build: passed with Vite 8.2.2.
 - Built desktop focused interaction: verified as documented in `docs/verification/core-runtime.md`.
 - Committed counter: 4,214 project lines, 38,330 grand counted lines, and internally consistent surviving-line attribution at `1b5e42b`.
-- Public web companion: `https://codex-config-studio.slopmachine2026.chatgpt.site`, HTTP 200 with all required Open Graph fields.
-- GitHub Pages mirror: `https://ding-ding-projects.github.io/codex-config-studio/`, HTTP 200.
+- Public web companion: `https://ding-ding-projects.github.io/codex-config-studio/`, HTTP 200 with all required Open Graph fields.
+- The earlier Sites URL returned `Not Found` during final verification and its project ID was no longer recognized by the Sites connector. The public Pages deployment remains the verified public route; recover or recreate the Sites project before restoring a separate primary URL.
 - Release: `v0.1.0-build.4.1`, non-draft, targeting `4ce2ba591b09a73c6f49ed867b33914523ec1674` with `Setup.exe`, `RELEASES`, the full `.nupkg`, installer manifest, and line-count evidence.
 
 ## Incomplete work

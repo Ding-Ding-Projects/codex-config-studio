@@ -4,9 +4,9 @@ Codex Config Studio is a local-first graphical editor for Codex configuration. I
 
 **Project status:** the shared browser editor and Windows desktop core are working, packaged, and published. The installer is intentionally unsigned and may trigger an unknown-publisher warning. The broader roadmap remains active.
 
-- [Open the public web companion and documentation](https://codex-config-studio.slopmachine2026.chatgpt.site)
+- [Open the public web companion and documentation](https://ding-ding-projects.github.io/codex-config-studio/)
 - [Download the unsigned Windows installer (v0.1.0-build.4.1)](https://github.com/Ding-Ding-Projects/codex-config-studio/releases/download/v0.1.0-build.4.1/Setup.exe)
-- [GitHub Pages mirror](https://ding-ding-projects.github.io/codex-config-studio/)
+- [Release notes](https://github.com/Ding-Ding-Projects/codex-config-studio/releases/tag/v0.1.0-build.5.1)
 - [Documentation](docs/README.md)
 - [Roadmap](ROADMAP.md)
 - [Security](SECURITY.md)
