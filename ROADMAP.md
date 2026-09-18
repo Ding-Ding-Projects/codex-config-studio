@@ -37,3 +37,11 @@
 - [ ] Generate per-field documentation and the offline bundle.
 - [x] Publish the Sites deployment and GitHub Pages mirror.
 - [x] Publish the first non-draft release and verify every download.
+
+## Repository closeout
+
+- [x] Fetch `origin` and verify the primary checkout is aligned with `origin/main`.
+- [x] Inventory linked worktrees, branches, stashes, index conflicts, and conflict markers.
+- [x] Record the clean closeout state and latest published release in `HANDOFF.md`.
+- [x] Verify `origin/main` with `git ls-remote`.
+- [ ] Create an external archive before any future Mat Day removal pass with eligible candidates.
